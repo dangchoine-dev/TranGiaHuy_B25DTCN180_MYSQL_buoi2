@@ -1,0 +1,14 @@
+CREATE DATABASE buoi02_btvn01;
+USE buoi02_btvn01;
+CREATE TABLE Class (
+    ClassID VARCHAR(10) PRIMARY KEY,
+    ClassName VARCHAR(50) NOT NULL,
+    SchoolYear INT NOT NULL
+);
+CREATE TABLE Student (
+    StudentID VARCHAR(10) PRIMARY KEY,
+    FullName VARCHAR(50) NOT NULL,
+    BirthDate DATE,
+    ClassID VARCHAR(10),
+    FOREIGN KEY (ClassID) REFERENCES Class(ClassID)
+);
